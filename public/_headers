@@ -8,8 +8,12 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
 
-# Other websites and apps may show this picture when somebody shares the link.
+# Other websites and apps may show these: the picture of a shared link, and the logo next to our emails.
 /social-preview.png
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+
+/bimi.svg
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
 

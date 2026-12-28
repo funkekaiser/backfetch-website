@@ -47,6 +47,8 @@ npx wrangler dev
 - `robots.txt` and `sitemap.xml` are for search engines. Add new pages to the sitemap.
 - `.well-known/security.txt` says where to report a security problem. It has to have an end date:
   **renew `Expires` before December 2027**, for at most one year.
+- `bimi.svg` is the logo that some mail apps show next to our emails. A DNS record points to it. Keep its
+  address, and keep it under 32 KB in the format "SVG Tiny PS".
 - `favicon.ico` is for older browsers and for programs that ask for it without reading the page.
 
 ## Fonts
