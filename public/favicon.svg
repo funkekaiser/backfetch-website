@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <clipPath id="corners"><rect width="64" height="64" rx="15"/></clipPath>
+  <g clip-path="url(#corners)">
+    <rect width="64" height="64" fill="#5b548f"/>
+    <g transform="translate(-4 -3.5) scale(1.12)">
+      <!-- Body and head -->
+      <path fill="#edecf6" d="M-6 66C-4 50 5 38 15 31L36 35C36 42 40 50 47 66Z"/>
+      <path fill="#edecf6" d="M14 27C14 18 20 12 28 12C34 12 38 15 40 20L51 23C54 24 55 26 55 29C55 34 52 37 47 37H33C22 38 14 36 14 27Z"/>
+      <!-- Mouth, file, tooth, and the upper lip in front of them -->
+      <path fill="#5b548f" d="M28.3 29.6C31 32 35 33 42 32.4V37H36C32.5 36.5 29.5 34 28.3 29.6Z"/>
+      <rect fill="#f2b0c0" x="35.5" y="32.1" width="20.5" height="22.5" rx="3"/>
+      <path fill="#fff" d="M44.2 34.46H48.8C48.8 38.2 48.34 39.26 46.5 39.26C44.66 39.26 44.2 38.2 44.2 34.46Z"/>
+      <path fill="#edecf6" d="M28.3 29.6C31.3 32.5 38.5 35.6 44.9 35.6C49.3 35.6 52.8 33.8 54.3 31.2C54.8 30.5 55 29.8 55 29C55 26 54 24 51 23L40 20L28.7 22Z"/>
+      <!-- Ear, eye and nose -->
+      <path fill="#bcb7de" d="M22 14C14 13 9 20 9 29C9 36 12 41 16 41C21 41 23 35 24 28C25 22 26 16 22 14Z"/>
+      <circle fill="#232036" cx="33" cy="22.5" r="2.6"/>
+      <ellipse fill="#232036" cx="52.5" cy="25.5" rx="4.6" ry="4"/>
+    </g>
+  </g>
+</svg>

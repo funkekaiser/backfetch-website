@@ -1,0 +1,75 @@
+# backfetch-website
+
+The website of Backfetch, an open-source Mac backup app in development. A main page, a privacy page
+and a page for missing addresses, in plain HTML and CSS.
+
+There is no build step, no JavaScript and no request to another host. Everything that gets
+published is in `public/`.
+
+## View it
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory public
+```
+
+Then open <http://127.0.0.1:8000>. This simple server does not apply `_headers` and does not show
+`404.html` for missing addresses. Open <http://127.0.0.1:8000/404.html> to see that page.
+
+## Notes
+
+- `public/_headers` sets the security headers on Cloudflare. It blocks scripts, inline styles and
+  everything from other hosts, so keep styles in `style.css`.
+- Every claim about the app must match what has been built and tested. What is planned is called
+  planned.
+- The illustration on the main page is one drawing for all window sizes. On phones, `style.css` moves
+  the cloud above the Mac and the doghouse next to it, and lets the dog run in front of them.
+- Its places and times are listed in `style.css`, above the parts that use them. A file changes from one
+  drawing to another when the dog takes it and lets go of it. So `--rest`, `--mac`, `--house`, `--place`
+  and the poses `--lean` and `--stretch` have to be changed together, for both layouts.
+- The dog in it is four drawings: standing, running, and two for turning around. The standing one takes
+  over from the running one in the same pose.
+- `python3 art/dog-gait.py` prints the leg angles of the running dog, so that its feet don't slide. Run it
+  after a change to `--stride`, `--mac` or `--house`, and copy the result to `style.css`.
+- The dog is drawn in `index.html`, `privacy.html` and `404.html`, because its mouth has the colour of
+  the page behind it. The icons have their own drawings. Change them together.
+
+## Small files
+
+- `robots.txt` and `sitemap.xml` are for search engines. Add new pages to the sitemap.
+- `.well-known/security.txt` says where to report a security problem. It has to have an end date:
+  **renew `Expires` before December 2027**, for at most one year.
+- `favicon.ico` is for older browsers and for programs that ask for it without reading the page.
+
+## Fonts
+
+Both are in `public/fonts/`, reduced to Latin characters, under the SIL Open Font License. The licence
+texts are next to them.
+
+- Fredoka for headings, only in the one weight that is used (600). It was made from the variable font
+  in the [Google Fonts repository](https://github.com/google/fonts/tree/main/ofl/fredoka) with
+  [fontTools](https://github.com/fonttools/fonttools):
+
+  ```sh
+  fonttools varLib.instancer "Fredoka[wdth,wght].ttf" wght=600 wdth=100 -o Fredoka-600.ttf
+  pyftsubset Fredoka-600.ttf --flavor=woff2 --layout-features='*' \
+    --unicodes=U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+20AC,U+2122 \
+    --output-file=public/fonts/fredoka-semibold.woff2
+  ```
+
+- Atkinson Hyperlegible Next for everything else.
+
+## Icons and link preview
+
+`public/favicon.svg` is the simple drawing for small sizes. `art/icon-large.svg` has more detail. The
+pictures are made from these two and from `art/social-preview.html`, with `rsvg-convert` (from librsvg)
+and Chrome:
+
+```sh
+rsvg-convert -w 64 public/favicon.svg -o public/favicon.png
+for size in 16 32 48; do rsvg-convert -w $size public/favicon.svg -o /tmp/$size.png; done
+python3 art/make-favicon-ico.py public/favicon.ico /tmp/16.png /tmp/32.png /tmp/48.png
+rsvg-convert -w 180 art/icon-large.svg -o public/apple-touch-icon.png
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+  --allow-file-access-from-files --window-size=1200,630 \
+  --screenshot=public/social-preview.png art/social-preview.html
+```

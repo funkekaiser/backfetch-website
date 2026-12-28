@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backfetch: Mac backups that work with iCloud</title>
+  <meta name="description" content="Backfetch is a free, open-source Mac backup app that includes the files you only have in iCloud Drive. Still in development.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#5b548f" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#37325c" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Backfetch">
+  <meta property="og:description" content="An open-source Mac backup app, in development, that includes files which exist only in iCloud.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Backfetch">
+  <meta property="og:url" content="https://backfetch.app/">
+  <meta property="og:image" content="https://backfetch.app/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A dog with a document in its mouth, next to the words: Mac backups that work with iCloud.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://backfetch.app/">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/fredoka-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Shapes that the illustration below uses more than once. A file is drawn in the current colour,
+       what is on it in the colour --mark. Its middle is at 0 0. The parts of a leg hang from their joint
+       at 0 0. -->
+  <svg class="shapes" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <rect id="edge" class="edge" x="-29.5" y="-34.5" width="59" height="69" rx="10.5"/>
+      <rect id="sheet" x="-27" y="-32" width="54" height="64" rx="8" fill="currentColor"/>
+      <path id="text" class="mark" d="M-14-15H4M-14-4H14M-14 7H14M-14 18H7"/>
+      <g id="photo" class="mark-fill">
+        <circle cx="9" cy="-13" r="5.5"/>
+        <path d="M-17 18a2.5 2.5 0 0 1-2-4L-8.5-1.5a3 3 0 0 1 5 0L2 6.5 5 3a3 3 0 0 1 4.6 0L19 14a2.5 2.5 0 0 1-2 4z"/>
+      </g>
+      <path id="shackle" class="shackle" d="M-9 5V-5a9 9 0 0 1 18 0V5"/>
+      <g id="lock">
+        <rect class="mark-fill" x="-15" y="-1" width="30" height="23" rx="5"/>
+        <path class="keyhole" d="M0 8.5V13"/>
+      </g>
+      <g id="locked">
+        <use href="#edge"/><use href="#sheet"/><use href="#shackle"/><use href="#lock"/>
+      </g>
+      <path id="cloud" d="M-81.4 135.6A41.8 41.8 0 1 1 -79.4 52A13.6 13.6 0 0 0 -66.2 43.3A59.9 59.9 0 0 1 40.9 33.2A13.6 13.6 0 0 0 57.1 39A49.7 49.7 0 1 1 73.4 135.6Z"/>
+      <clipPath id="in-cloud"><use href="#cloud"/></clipPath>
+      <path id="doorway" d="M-67 301V229a42 42 0 0 1 42-42h50a42 42 0 0 1 42 42v72z"/>
+      <clipPath id="in-doorway"><use href="#doorway"/></clipPath>
+      <radialGradient id="shadow"><stop offset=".3" stop-color="#15122b" stop-opacity=".42"/><stop offset="1" stop-color="#15122b" stop-opacity="0"/></radialGradient>
+
+      <path id="tail" class="tail" d="M-37 47C-46 45-51 38-50 29"/>
+      <path id="torso" d="M31 32C37 42 37 56 29 62C20 67 6 64-8 63C-17 62.5-24 67-32 65C-43 61-45 47-36 41C-26 35 0 41 14 28Z"/>
+      <path id="belly" class="shade" d="M34.3 50C33.5 56 32 60 29 62C20 67 6 64-8 63C-17 62.5-24 67-32 65C-36 63.5-39 60.5-40.5 57C-35 61-26 58.5-14 58C6 57.5 26 62 34.3 50Z"/>
+      <g id="skull">
+        <path class="shade" d="M15 34C19 45 33 46 37 36Z"/>
+        <path d="M14 27C14 18 20 12 28 12C34 12 38 15 40 20L51 23C54 24 55 26 55 29C55 34 52 37 47 37H33C22 38 14 36 14 27Z"/>
+        <path class="mouth" d="M29.6 30.8C31.5 33 36 35 42 35.4V36.8H36C33 36.3 30.6 34.3 29.6 30.8Z"/>
+      </g>
+      <g id="snout">
+        <path class="tooth" d="M44.6 34.56H48.4C48.4 37.6 48.02 38.46 46.5 38.46C44.98 38.46 44.6 37.6 44.6 34.56Z"/>
+        <path d="M29.6 30.8C32.6 33.7 38.5 35.6 44.9 35.6C49.3 35.6 52.8 33.8 54.3 31.2C54.8 30.5 55 29.8 55 29C55 26 54 24 51 23L40 20L30 22Z"/>
+        <circle class="nose" cx="33" cy="22" r="1.95"/>
+        <ellipse class="nose" cx="53" cy="25.5" rx="3.6" ry="3.1"/>
+      </g>
+      <path id="ear" d="M22 14C14 13 9 20 9 29C9 36 12 41 16 41C21 41 23 35 24 28C25 22 26 16 22 14Z"/>
+      <path id="front-upper" class="limb" d="M0 0V13"/>
+      <path id="hind-upper" d="M-7.5-3C-7.5-10 7.5-10 7.5-2C7.5 5 4.5 9 4.5 13a4.5 4.5 0 0 1-9 0C-4.5 9-7.5 4-7.5-3Z"/>
+      <path id="shin" class="limb" d="M0 0V9"/>
+      <path id="paw" d="M-4.5 11V12.6A3.5 3.5 0 0 0-1 16.1H4.7a3.6 3.6 0 0 0 0-7.2H4A4.5 4.5 0 0 0-4.5 11z"/>
+      <g id="lower"><use href="#shin"/><use href="#paw"/></g>
+      <!-- Whole legs for turning around, with the ground at 0. -->
+      <g id="leg"><use href="#hind-upper" y="-29.1"/><use href="#lower" y="-16.1"/></g>
+      <path id="leg-from-front" d="M-4.5-26h9v17a5.5 5.5 0 0 1 1.5 3.8V-3.2A3.2 3.2 0 0 1 2.8 0H-2.8A3.2 3.2 0 0 1-6-3.2v-2A5.5 5.5 0 0 1-4.5-9z"/>
+    </defs>
+  </svg>
+
+  <div class="hero">
+    <header class="wrap top">
+      <a class="brand" href="./" aria-current="page"><img src="favicon.svg" alt="" width="32" height="32">Backfetch</a>
+      <p><a href="https://github.com/funkekaiser/backfetch">In development</a></p>
+    </header>
+
+    <main id="main">
+      <div class="wrap opening">
+        <h1>Mac backups that work with iCloud.</h1>
+        <p class="lede">Backfetch backs up your Mac and your iCloud Drive together. It’s free and open source.</p>
+
+        <figure class="scene">
+          <div class="picture">
+            <svg viewBox="0 0 1040 370" role="img" aria-label="A dog brings files to a doghouse, which is your backup disk. One file is on your Mac, another one only in iCloud. A copy of each file is locked with a padlock on the Mac, and the dog carries it to the doghouse. The file from iCloud does not stay on the Mac. In the end, the doghouse has both files, locked, and iCloud and your Mac look as they did before.">
+              <rect class="floor" x="-3000" y="315" width="7040" height="600"/>
+
+              <g class="cloud">
+                <g class="puff"><g transform="translate(520 0)">
+                  <use href="#cloud" class="cloud-shade"/>
+                  <g clip-path="url(#in-cloud)"><g transform="translate(0-8)">
+                    <use href="#cloud" class="cloud-light"/>
+                    <path class="cloud-dim" clip-path="url(#in-cloud)" d="M-130 98C-90 131 98 140 119 66L140 40V140H-140Z"/>
+                  </g></g>
+                  <g class="fetched" transform="translate(0 70)"><use href="#sheet"/><use href="#photo"/></g>
+                </g></g>
+                <text class="name cloud-name" x="520" y="168">iCloud</text>
+              </g>
+
+              <g class="mac">
+                <ellipse cx="154" cy="328" rx="170" ry="8" fill="url(#shadow)"/>
+                <rect class="wall" x="26" y="132" width="256" height="188" rx="15"/>
+                <rect class="wall-shade" x="31" y="137" width="246" height="186" rx="11"/>
+                <rect class="screen" x="35" y="141" width="238" height="182" rx="7"/>
+                <path class="menubar" d="M35 154v-6a7 7 0 0 1 7-7h224a7 7 0 0 1 7 7v6z"/>
+                <path class="wall" d="M4 311h300v5a12 12 0 0 1-12 12H16a12 12 0 0 1-12-12z"/>
+                <path class="wall-shade" d="M4 316a12 12 0 0 0 12 12h276a12 12 0 0 0 12-12a12 7 0 0 1-12 7H16a12 7 0 0 1-12-7zM122 311h64a6 6 0 0 1-6 5h-52a6 6 0 0 1-6-5z"/>
+                <path class="top-edge" d="M4 311h118v2.5H4zM186 311h118v2.5H186z"/>
+                <g class="originals">
+                  <g class="local" transform="translate(75 226)"><use href="#sheet"/><use href="#text"/></g>
+                  <!-- The other file is not here, only in iCloud. -->
+                  <g class="missing" transform="translate(141 226)">
+                    <rect x="-26" y="-31" width="52" height="62" rx="7.5"/>
+                    <use href="#cloud" transform="scale(.133) translate(0 -69)"/>
+                  </g>
+                </g>
+                <text class="name" x="154" y="363">Your Mac</text>
+              </g>
+
+              <g class="house"><g transform="translate(930 0)">
+                <ellipse cy="329" rx="112" ry="8" fill="url(#shadow)"/>
+                <path class="wall" d="M-88 306V170L0 92L88 170V306Z"/>
+                <path class="wall-shade" d="M-88 170L0 92L88 170V306H76V178.4L0 111L-88 189Z"/>
+                <path class="frame" d="M-74 306V229a49 49 0 0 1 49-49h50a49 49 0 0 1 49 49v77z"/>
+                <use href="#doorway" class="jamb"/>
+                <path class="door" d="M-59 301V237a42 42 0 0 1 42-42H49.7A42 42 0 0 1 67 229V301z"/>
+                <g clip-path="url(#in-doorway)"><g class="kept">
+                  <g class="stored local file1"><use href="#locked"/></g>
+                  <g class="stored fetched file2"><use href="#locked"/></g>
+                </g></g>
+                <path class="roof-shade" d="M-96 178L0 93L96 178"/>
+                <path class="roof" d="M-96 173L0 88L96 173"/>
+                <rect class="disk" x="-98" y="301" width="196" height="28" rx="8"/>
+                <path class="top-edge" d="M-98 309a8 8 0 0 1 8-8H90a8 8 0 0 1 8 8a8 5 0 0 0-8-5H-90a8 5 0 0 0-8 5z"/>
+                <path class="vents" d="M-82 312v7m8-7v7m8-7v7m8-7v7"/>
+                <circle class="light" cx="82" cy="315.5" r="3.8"/>
+                <text class="name" y="363">Your backup</text>
+              </g></g>
+
+              <!-- The copies, from where the original is to where the dog takes them. They are behind the dog,
+                   so that they never cover its face. -->
+              <g class="copy local file1"><g class="press">
+                <use href="#edge"/><use href="#sheet"/><use href="#text" class="open"/>
+                <g class="padlock"><use href="#shackle" class="closing"/><use href="#lock"/></g>
+              </g></g>
+              <g class="copy fetched file2"><g class="press">
+                <use href="#edge"/><use href="#sheet"/><use href="#photo" class="open"/>
+                <g class="padlock"><use href="#shackle" class="closing"/><use href="#lock"/></g>
+              </g></g>
+
+              <!-- The dog in four drawings, of which one is visible at a time: standing, running, and two
+                   for turning around. From the outside in: where it is, which way it looks, how large it
+                   is. It looks to the right, and its own ground is at 81. -->
+              <g class="run dog">
+                <g class="face"><g class="size">
+                  <g class="stander">
+                    <ellipse cx="-4" cy="81" rx="42" ry="4.2" fill="url(#shadow)"/>
+                    <g class="far">
+                      <g class="hind step"><g transform="translate(-21 81)"><g class="stance"><g transform="translate(0-29.1)"><g class="upper"><use href="#hind-upper"/><g transform="translate(0 13)"><g class="lower"><use href="#shin"/><use href="#paw" class="paw"/></g></g></g></g></g></g></g>
+                      <g class="front step"><g transform="translate(19 81)"><g class="stance"><g transform="translate(0-29.1)"><g class="upper"><use href="#front-upper"/><g transform="translate(0 13)"><g class="lower"><use href="#shin"/><use href="#paw" class="paw"/></g></g></g></g></g></g></g>
+                    </g>
+                    <g class="body">
+                      <g class="sway"><use href="#tail" class="wag"/></g>
+                      <use href="#torso"/><use href="#belly"/>
+                    </g>
+                    <g class="hind step"><g transform="translate(-30 81)"><g class="stance"><g transform="translate(0-29.1)"><g class="upper"><use href="#hind-upper"/><g transform="translate(0 13)"><g class="lower"><use href="#shin"/><use href="#paw" class="paw"/></g></g></g></g></g></g></g>
+                    <g class="front step"><g transform="translate(11 81)"><g class="stance"><g transform="translate(0-29.1)"><g class="upper"><use href="#front-upper"/><g transform="translate(0 13)"><g class="lower"><use href="#shin"/><use href="#paw" class="paw"/></g></g></g></g></g></g></g>
+                    <g class="body"><g class="head">
+                      <use href="#skull"/>
+                      <g class="hanging"><g class="bite">
+                        <use href="#locked" class="carried local file1"/><use href="#locked" class="carried fetched file2"/>
+                      </g></g>
+                      <use href="#snout"/><use href="#ear" class="far ear"/>
+                    </g></g>
+                  </g>
+
+                  <g class="runner">
+                    <ellipse class="thin" cx="-4" cy="81" rx="42" ry="4.2" fill="url(#shadow)"/>
+                    <g class="bounce"><g class="pitch">
+                      <g class="far">
+                        <g transform="translate(-21 55)"><g class="hind upper"><use href="#hind-upper"/><g transform="translate(0 13)"><use href="#lower" class="hind lower"/></g></g></g>
+                        <g transform="translate(19 55)"><g class="front upper"><use href="#front-upper"/><g transform="translate(0 13)"><use href="#lower" class="front lower"/></g></g></g>
+                      </g>
+                      <g class="sway"><use href="#tail" class="wag"/></g>
+                      <use href="#torso"/><use href="#belly"/>
+                      <g transform="translate(-30 55)"><g class="hind upper"><use href="#hind-upper"/><g transform="translate(0 13)"><use href="#lower" class="hind lower"/></g></g></g>
+                      <g transform="translate(11 55)"><g class="front upper"><use href="#front-upper"/><g transform="translate(0 13)"><use href="#lower" class="front lower"/></g></g></g>
+                      <g class="head">
+                        <use href="#skull"/>
+                        <g class="hanging"><g class="bite">
+                          <use href="#locked" class="carried local file1"/><use href="#locked" class="carried fetched file2"/>
+                        </g></g>
+                        <use href="#snout"/><use href="#ear" class="far ear"/>
+                      </g>
+                    </g></g>
+                  </g>
+
+                  <g class="halfway">
+                    <ellipse cx="-2" cy="81" rx="33" ry="4" fill="url(#shadow)"/>
+                    <g class="hop">
+                      <g class="far"><use href="#leg" x="-12" y="81"/><use href="#leg" x="17" y="81"/></g>
+                      <path class="tail" d="M-26 47C-34 45-38 38-37 30"/>
+                      <path d="M25 34C31 44 30 58 23 63C10 68-12 69-22 65C-32 60-33 47-24 41C-14 36-2 40 6 30Z"/>
+                      <path class="shade" d="M28 51C27 57 25.5 61 23 63C10 68-12 69-22 65C-26 63-28.5 60-29.5 56.5C-24 61-14 60-4 59C10 59 21 61 28 51Z"/>
+                      <use href="#leg" x="-20" y="81"/><use href="#leg" x="6" y="81"/>
+                      <path class="shade" d="M5 34C9 45 25 46 30 36Z"/>
+                      <path class="far" d="M27 13C34 11 39 17 39 25L31 28Z"/>
+                      <path d="M3 27C3 17 9 11.5 18 11.5C26 11.5 31.5 15 33 20.5L38.5 23C42 24.5 43.5 27 43 30C42 35 37.5 37 32 37H20C9 38 3 35 3 27Z"/>
+                      <path class="mouth" d="M18.5 30.5C20 32.5 23 34.3 28 34.9V36.3H24C21 35.6 19 33.5 18.5 30.5Z"/>
+                      <g transform="translate(32 0) scale(.82 1) translate(-47.5 0)"><g class="bite">
+                        <use href="#locked" class="carried local file1"/><use href="#locked" class="carried fetched file2"/>
+                      </g></g>
+                      <path class="tooth" d="M31 34.7H34.2C34.2 37.6 33.9 38.46 32.6 38.46C31.3 38.46 31 37.6 31 34.7Z"/>
+                      <path d="M18 30C22 34.5 28 36 33.5 36C38.5 36 42 33.5 43 30C43.5 27 42 24.5 38.5 23L33 20.5L18 22Z"/>
+                      <circle class="nose" cx="20.5" cy="22" r="1.95"/><ellipse class="nose" cx="31.3" cy="21.3" rx="1.6" ry="1.9"/>
+                      <ellipse class="nose" cx="39.3" cy="25.8" rx="3.9" ry="3.2"/>
+                      <use href="#ear" class="far" x="-10"/>
+                    </g>
+                  </g>
+                </g></g>
+
+                <g class="size"><g class="front-on">
+                  <ellipse cy="81" rx="25" ry="3.8" fill="url(#shadow)"/>
+                  <g class="hop">
+                    <g class="far"><use href="#leg-from-front" x="-13" y="80"/><use href="#leg-from-front" x="13" y="80"/></g>
+                    <path d="M-17 44C-22 55-19 67-9 69H9C19 67 22 55 17 44C12 33-12 33-17 44Z"/>
+                    <path class="shade" d="M-19.5 55C-18.5 63-15 68-9 69H9C15 68 18.5 63 19.5 55C13 64-13 64-19.5 55Z"/>
+                    <use href="#leg-from-front" x="-8" y="81"/><use href="#leg-from-front" x="8" y="81"/>
+                    <path class="shade" d="M-14 33C-10 46 10 46 14 33Z"/>
+                    <path d="M0 11C11 11 16.5 17 16.5 25C16.5 34 10 39 0 39C-10 39-16.5 34-16.5 25C-16.5 17-11 11 0 11Z"/>
+                    <path class="mouth" d="M-8 31.5C-5 35 5 35 8 31.5C7 36.5 4 38 0 38C-4 38-7 36.5-8 31.5Z"/>
+                    <g transform="translate(-47.5 0)"><g class="bite">
+                      <use href="#locked" class="carried local file1"/><use href="#locked" class="carried fetched file2"/>
+                    </g></g>
+                    <path class="tooth" d="M1.5 34H5C5 36.8 4.6 37.8 3.25 37.8C1.9 37.8 1.5 36.8 1.5 34Z"/>
+                    <path d="M0 21C7 21 11 25 11 29.5C11 33.5 6 35.2 3 34.8C1.5 34.6 .5 34 0 33.2C-.5 34-1.5 34.6-3 34.8C-6 35.2-11 33.5-11 29.5C-11 25-7 21 0 21Z"/>
+                    <path class="far" d="M-12 13C-20 11-25 19-25 28C-25 36-22 41-18 41C-13 41-12.5 35-12.5 28C-12 22-9 15-12 13ZM12 13C20 11 25 19 25 28C25 36 22 41 18 41C13 41 12.5 35 12.5 28C12 22 9 15 12 13Z"/>
+                    <circle class="nose" cx="-7" cy="21.5" r="1.95"/><circle class="nose" cx="7" cy="21.5" r="1.95"/>
+                    <ellipse class="nose" cy="26" rx="4" ry="3.1"/>
+                  </g>
+                </g></g>
+              </g>
+            </svg>
+          </div>
+          <label class="pause">
+            <input type="checkbox" aria-label="Pause animation">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+              <path class="bars" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/>
+              <path class="play" d="M4 1.5l10 6.5-10 6.5z"/>
+            </svg>
+          </label>
+        </figure>
+      </div>
+
+      <div class="page">
+        <section class="wrap benefits" aria-labelledby="why">
+          <h2 id="why">Backups should be boring</h2>
+          <div>
+            <h3>iCloud Drive included</h3>
+            <p>Files that are only in iCloud Drive get backed up too, without filling up your Mac.</p>
+          </div>
+          <div>
+            <h3>Stored where you like</h3>
+            <p>Use a USB disk, your own server, or cloud storage like Amazon S3.</p>
+          </div>
+          <div>
+            <h3>Private</h3>
+            <p>Everything is end-to-end encrypted. Only you have the key.</p>
+          </div>
+          <div>
+            <h3>No guessing</h3>
+            <p>If something couldn’t be backed up, Backfetch tells you.</p>
+          </div>
+          <div>
+            <h3>Free and open source</h3>
+            <p>The code is open for everyone to read and review. No black box.</p>
+          </div>
+        </section>
+
+        <section class="band" aria-labelledby="roadmap">
+          <div class="wrap roadmap">
+            <div>
+              <h2 id="roadmap">How it’s coming along</h2>
+              <p>Not included yet: photos that are only in iCloud Photos, and other clouds like Dropbox, Google Drive and OneDrive.</p>
+            </div>
+            <ol class="steps" role="list">
+              <li>
+                <h3>Now</h3>
+                <p>We’re building and testing Backfetch. There’s nothing to download yet.</p>
+              </li>
+              <li>
+                <h3>Next</h3>
+                <p>A small app in your menu bar that backs up every hour, or once a day on battery.</p>
+              </li>
+              <li>
+                <h3>Then</h3>
+                <p>Going back to an earlier version of a file, for when yesterday’s draft was better.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="wrap contact" aria-labelledby="contact">
+          <h2 id="contact">Say hello</h2>
+          <p>Questions or ideas? <a href="https://github.com/funkekaiser/backfetch/issues">Write to us on GitHub</a>.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="wrap foot">
+    <p>Backfetch is an independent project, not affiliated with Apple.</p>
+    <p><a href="privacy.html">Privacy</a></p>
+  </footer>
+</body>
+</html>
