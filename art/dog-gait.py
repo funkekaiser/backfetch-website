@@ -1,69 +1,57 @@
-"""Prints the leg angles of the running dog for public/style.css.
+"""Checks the running dog in public/style.css, for the wide layout and for phones.
 
-A foot on the ground must move back exactly as fast as the dog moves forward, or it seems to slide.
-This is not possible to guess, so the angles of both leg parts are worked out from the path of the
-foot. Run it again after a change to a stride, to the length of the legs, or to the keyframes "bounce"
-and "pitch". Lengths are in units of the dog, times are parts of one leap. The dog takes off at 0 and
-lands at 0.35.
+A paw on the ground must move back exactly as fast as the dog moves forward, or it seems to slide. And
+the leaps have to fit the way between the Mac and the house. Lengths are in units of the dog, times are
+parts of one leap.
 """
-from math import acos, atan2, cos, degrees, hypot, pi, radians, sin
+import re
+import sys
+from math import cos, pi, radians, sin
+from pathlib import Path
 
-STRIDES = {"wide": 68.7, "phone": 48.2}  # Length of a leap, --stride divided by --size
-UPPER, LOWER = 13, 12.5  # Lengths of the leg parts, down to the middle of the paw
-JOINT_Y, PAW_Y = 55, 77.4  # Hip or shoulder, and the paw on the ground
+CSS = (Path(__file__).parent.parent / "public" / "style.css").read_text()
+UPPER, LOWER = 5, 12.5  # Lengths of the leg parts, down to the middle of the paw
+JOINT_Y, PAW_Y = 59.9, 77.4  # Where a leg turns, and the paw on the ground
 PIVOT_X, PIVOT_Y = -2, 52  # The body tilts around this point.
-TAKE_OFF, LANDING = 0, 0.35
+LEAPS = {"wide": 3.35, "phone": 2.35}
+LEGS = {"front": (11, 0.40, 0.60), "hind": (-30, 0.70, 1.00)}  # Joint, and when the paw is on the ground
+SLIDE, HEIGHT, WAY = 3, 4, 1  # How much is not visible
 
 
-def body(time):
-    """How far the body is moved up or down, and how much it is tilted."""
-    return -1.2 - 4 * cos(2 * pi * (time - 0.17)), -7 * cos(2 * pi * (time + 0.06))
+def places(layout):
+    block = [b for b in re.findall(r"\.scene \{([^}]*--stride[^}]*)\}", CSS)][layout == "phone"]
+    values = {name: float(value) for name, value in re.findall(r"--([\w-]+): ([\d.]+)(?:px|s)?;", block)}
+    return {"gone": float(re.search(r"--gone: ([\d.]+)px", CSS)[1]), **values}
 
 
-def angles(time, joint_x, forward, height, knee):
-    """Angles of both leg parts for a foot. The knee points forward (1) or back (-1)."""
-    rise, tilt = body(time)
-    x, y, tilt = joint_x + forward - PIVOT_X, PAW_Y - height - rise - PIVOT_Y, radians(tilt)
-    x, y = x * cos(tilt) + y * sin(tilt) + PIVOT_X - joint_x, y * cos(tilt) - x * sin(tilt) + PIVOT_Y - JOINT_Y
-    length = min(hypot(x, y), (UPPER + LOWER) * 0.999)
-    top = acos((UPPER**2 + length**2 - LOWER**2) / (2 * UPPER * length))
-    bend = pi - acos((UPPER**2 + LOWER**2 - length**2) / (2 * UPPER * LOWER))
-    return degrees(atan2(-x, y) - knee * top), degrees(knee * bend)
+def angle(layout, leg, part, time):
+    rule = re.search(rf"@keyframes {layout}-{leg}-{part} \{{(.*)\}}", CSS)[1]
+    keys = [(float(t) / 100, float(a)) for t, a in re.findall(r"([\d.]+)% \{ transform: rotate\((-?[\d.]+)deg\)", rule)]
+    for (t1, a1), (t2, a2) in zip(keys, keys[1:]):
+        if t1 <= time <= t2:
+            return radians(a1 + (a2 - a1) * (time - t1) / (t2 - t1))
 
 
-def on_ground(start, end, stride):
-    """From half the way in front of the joint to half the way behind it."""
-    way = (end - start) * stride
-    return [(start + (end - start) * i / 4, way * (0.5 - i / 4), 0) for i in range(5)]
+def paw(layout, leg, joint_x, stride, time):
+    """Where the paw is along the way, and how high above the ground."""
+    top = angle(layout, leg, "upper", time)
+    low = top + angle(layout, leg, "lower", time)
+    x = joint_x - UPPER * sin(top) - LOWER * sin(low) - PIVOT_X
+    y = JOINT_Y + UPPER * cos(top) + LOWER * cos(low) - PIVOT_Y
+    rise, tilt = -1.2 - 4 * cos(2 * pi * (time - 0.17)), radians(-7 * cos(2 * pi * (time + 0.06)))
+    return x * cos(tilt) - y * sin(tilt) + PIVOT_X + stride * time, PAW_Y - (x * sin(tilt) + y * cos(tilt) + PIVOT_Y + rise)
 
 
-def legs(stride):
-    """Time, how far the foot is in front of its joint, height above the ground."""
-    k = stride / 72
-    front = on_ground(0.35, 0.60, stride) + [
-        (0.70, -13 * k, 5), (0.82, -7 * k, 11), (0.95, 4 * k, 12), (1.08, 12 * k, 10), (1.20, 16 * k, 6), (1.28, 14 * k, 2.5)]
-    hind = on_ground(0.68, 1.00, stride) + [
-        (1.09, -18 * k, 4), (1.19, -20 * k, 8), (1.30, -16 * k, 11), (1.42, -6 * k, 12), (1.52, 5 * k, 9), (1.61, 12 * k, 4)]
-    for name, joint_x, knee, path in ("front", 11, -1, front), ("hind", -30, 1, hind):
-        yield name, sorted((time % 1, *angles(time % 1, joint_x, forward, height, knee)) for time, forward, height in path)
-
-
-def at(keys, time, part):
-    """An angle between two keyframes."""
-    around = [(keys[-1][0] - 1, *keys[-1][1:]), *keys, (keys[0][0] + 1, *keys[0][1:])]
-    for a, b in zip(around, around[1:]):
-        if a[0] <= time <= b[0]:
-            return a[part] + (b[part] - a[part]) * (time - a[0]) / (b[0] - a[0])
-
-
-for layout, stride in STRIDES.items():
-    print(f"\n/* {layout}: {stride} */")
-    for name, keys in legs(stride):
-        for part, label in (1, "upper"), (2, "lower"):
-            frames = [(time, angle[part - 1]) for time, *angle in keys if 0 < time < 1]
-            frames = [(0, at(keys, 0, part)), *frames, (1, at(keys, 1, part))]
-            print(f"@keyframes {layout}-{name}-{label} {{ " + " ".join(
-                f"{time * 100:.0f}% {{ transform: rotate({angle:.0f}deg); }}" for time, angle in frames) + " }")
-            print(f"  take-off {at(keys, TAKE_OFF, part):.0f}deg, landing {at(keys, LANDING, part):.0f}deg, "
-                  f"still picture {at(keys, 0.17, part):.0f}deg")
-print("\nBody at take-off and landing (up or down, tilt):", *(f"{m:.1f} {t:.1f}" for m, t in (body(TAKE_OFF), body(LANDING))))
+fine = True
+for layout, leaps in LEAPS.items():
+    p = places(layout)
+    way, needed = abs(p["house"] - p["mac"]), p["size"] * (p["gone"] + p["stride"] * (leaps + 0.285))
+    print(f"{layout}: the way is {way:.0f}, the leaps need {needed:.0f}")
+    fine &= abs(way - needed) <= WAY
+    for leg, (joint_x, start, end) in LEGS.items():
+        steps = [paw(layout, leg, joint_x, p["stride"], start + (end - start) * i / 20) for i in range(21)]
+        slide = max(x for x, _ in steps) - min(x for x, _ in steps)
+        height = max(abs(y) for _, y in steps)
+        print(f"  {leg} paw: slides {slide:.1f}, is up to {height:.1f} away from the ground")
+        fine &= slide <= SLIDE and height <= HEIGHT
+sys.exit(None if fine else "The dog slides, or its leaps don't fit the way.")
