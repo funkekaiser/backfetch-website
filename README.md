@@ -26,8 +26,9 @@ Then open <http://127.0.0.1:8000>. This simple server does not apply `_headers` 
 - Its places and times are listed in `style.css`, above the parts that use them. A file changes from one
   drawing to another when the dog takes it and lets go of it. So `--rest`, `--mac`, `--house`, `--place`
   and the poses `--lean` and `--stretch` have to be changed together, for both layouts.
-- The dog in it is four drawings: standing, running, and two for turning around. The standing one takes
-  over from the running one in the same pose.
+- The dog in it is three drawings: standing, running and turning around. The standing one takes over from the
+  running one in the same pose. The turning one has seven drawings each for the body and the head, which
+  are mirrored for the second half of the turn. The head goes first.
 - `python3 art/dog-gait.py` prints the leg angles of the running dog, so that its feet don't slide. Run it
   after a change to `--stride`, `--mac` or `--house`, and copy the result to `style.css`.
 - The dog is drawn in `index.html`, `privacy.html` and `404.html`, because its mouth has the colour of

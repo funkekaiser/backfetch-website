@@ -183,6 +183,11 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 .body, .step, .pitch { transform-origin: -2px 52px; }
 .stance { transform-origin: 0 -5px; }
 .paw { transform-origin: 0 11.1px; }
+.turn-pose { transform-origin: -2px 52px; }
+.turn-nod { transform-origin: 20px 34px; }
+.turn-shadow { transform-origin: 0 81px; }
+.flop { transform-box: fill-box; transform-origin: 80% 4%; }
+.turner .wag { transform-box: fill-box; transform-origin: 100% 100%; }
 .size { transform: scale(var(--size)) translateY(-81px); }
 /* The upper edge of the file is in the mouth. The file has the same size there as everywhere else. */
 .bite { transform: translate(47.5px, 30.1px) scale(calc(1 / var(--size))) translateY(34.5px); }
@@ -216,7 +221,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 
 /* The still picture. The dog is in the middle of a leap. */
 .run { transform: translate(590px, var(--ground)); }
-.stander, .halfway, .front-on, .copy, .stored.file2, .carried.file1 { opacity: 0; }
+.stander, .turner, .copy, .stored.file2, .carried.file1 { opacity: 0; }
 .bounce { transform: translateY(-5.2px); }
 .pitch { transform: rotate(-1deg); }
 .runner .front.upper { transform: rotate(-23deg); }
@@ -270,7 +275,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
       1.34   33.5   lands, and slows down until 43
       2.2    55     leans to the file or to the door
       2.64   66     bites, or lets go
-      3.2    80     turns around, until 88
+      3.12   78     turns around, until 89
       3.76   94     crouches, and pushes off
 
    The files, in seconds of a trip:
@@ -312,8 +317,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
     .face { animation: face 8s step-end infinite; }
     .stander { animation: stander 4s step-end infinite; }
     .runner { animation: runner 4s step-end infinite; }
-    .halfway { animation: halfway 4s step-end infinite; }
-    .front-on { animation: front-on 4s step-end infinite; }
+    .turner { animation: turner 4s step-end infinite; }
 
     /* The standing dog. */
     .hop { animation: hop 4s linear infinite; }
@@ -328,6 +332,33 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
     .step.front { animation: front-step 4s linear infinite; }
     .step.hind :is(.upper, .lower) { animation: hind-joint 4s linear infinite; }
     .step.front :is(.upper, .lower) { animation: front-joint 4s linear infinite; }
+
+    /* The turning dog. Body and head have seven drawings each, from the side (0) to the front (6), 15 degrees
+       apart. The same drawings, mirrored, finish the turn. The head goes first and the body follows, so
+       each has its own times. What hangs or stands off swings behind. */
+    .turn-side { animation: turn-side 8s step-end infinite; }
+    .turn-body { animation: turn-body 4s step-end infinite; }
+    .turn-head { animation: turn-head 4s step-end infinite; }
+    .turn-neck { animation: turn-neck 4s linear infinite; }
+    .turn-pose { animation: turn-pose 4s ease-in-out infinite; }
+    .turn-nod { animation: turn-nod 4s ease-in-out infinite; }
+    .turn-shadow { animation: turn-shadow 4s ease-in-out infinite; }
+    .turner .flop { animation: turn-ear 4s ease-in-out infinite; }
+    .turner .hanging { animation: turn-file 4s ease-in-out infinite; }
+    .b0 { animation: turn-b0 4s step-end infinite; }
+    .b1 { animation: turn-b1 4s step-end infinite; }
+    .b2 { animation: turn-b2 4s step-end infinite; }
+    .b3 { animation: turn-b3 4s step-end infinite; }
+    .b4 { animation: turn-b4 4s step-end infinite; }
+    .b5 { animation: turn-b5 4s step-end infinite; }
+    .b6 { animation: turn-b6 4s step-end infinite; }
+    .h0 { animation: turn-h0 4s step-end infinite; }
+    .h1 { animation: turn-h1 4s step-end infinite; }
+    .h2 { animation: turn-h2 4s step-end infinite; }
+    .h3 { animation: turn-h3 4s step-end infinite; }
+    .h4 { animation: turn-h4 4s step-end infinite; }
+    .h5 { animation: turn-h5 4s step-end infinite; }
+    .h6 { animation: turn-h6 4s step-end infinite; }
 
     /* The running dog repeats one leap. The delays put head, ear, tail and file behind the body. */
     .runner :is(.upper, .lower) { animation: var(--leap) linear infinite; }
@@ -428,13 +459,45 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
 
 /* All others are for one half, 4 s. */
 @keyframes runner { 0% { opacity: 1; } 33.5%, 100% { opacity: 0; } }
-@keyframes stander { 0%, 80% { opacity: 0; } 33.5%, 88% { opacity: 1; } }
-@keyframes halfway { 0%, 82.6%, 88% { opacity: 0; } 80%, 85.4% { opacity: 1; } }
-@keyframes front-on { 0%, 85.4% { opacity: 0; } 82.6% { opacity: 1; } }
+@keyframes stander { 0%, 78% { opacity: 0; } 33.5%, 89% { opacity: 1; } }
+@keyframes turner { 0%, 89% { opacity: 0; } 78% { opacity: 1; } }
+/* The turn is drawn from right to left, as at the house. At the Mac it is mirrored. */
+@keyframes turn-side { 0% { transform: scaleX(-1); } 50% { transform: none; } }
+@keyframes turn-body { 0% { transform: none; } 84.73% { transform: scaleX(-1); } }
+@keyframes turn-head { 0% { transform: none; } 82.75% { transform: scaleX(-1); } }
+@keyframes turn-b0 { 0%, 80.77%, 89% { opacity: 0; } 78%, 88.21% { opacity: 1; } }
+@keyframes turn-b1 { 0%, 81.87%, 88.21% { opacity: 0; } 80.77%, 87.11% { opacity: 1; } }
+@keyframes turn-b2 { 0%, 82.62%, 87.11% { opacity: 0; } 81.87%, 86.36% { opacity: 1; } }
+@keyframes turn-b3 { 0%, 83.22%, 86.36% { opacity: 0; } 82.62%, 85.76% { opacity: 1; } }
+@keyframes turn-b4 { 0%, 83.75%, 85.76% { opacity: 0; } 83.22%, 85.23% { opacity: 1; } }
+@keyframes turn-b5 { 0%, 84.25%, 85.23% { opacity: 0; } 83.75%, 84.73% { opacity: 1; } }
+@keyframes turn-b6 { 0%, 84.73% { opacity: 0; } 84.25% { opacity: 1; } }
+@keyframes turn-h0 { 0%, 78.79%, 89% { opacity: 0; } 78%, 86.23% { opacity: 1; } }
+@keyframes turn-h1 { 0%, 79.89%, 86.23% { opacity: 0; } 78.79%, 85.13% { opacity: 1; } }
+@keyframes turn-h2 { 0%, 80.64%, 85.13% { opacity: 0; } 79.89%, 84.38% { opacity: 1; } }
+@keyframes turn-h3 { 0%, 81.24%, 84.38% { opacity: 0; } 80.64%, 83.78% { opacity: 1; } }
+@keyframes turn-h4 { 0%, 81.77%, 83.78% { opacity: 0; } 81.24%, 83.25% { opacity: 1; } }
+@keyframes turn-h5 { 0%, 82.27%, 83.25% { opacity: 0; } 81.77%, 82.75% { opacity: 1; } }
+@keyframes turn-h6 { 0%, 82.75% { opacity: 0; } 82.27% { opacity: 1; } }
+/* Where the neck is while the body turns. */
+@keyframes turn-neck { 0%, 79.98% { transform: translateX(21px); } 81.87% { transform: translateX(19.4px); } 82.93% { transform: translateX(14.8px); } 83.75% { transform: translateX(8px); } 84.49% { transform: translateX(0px); } 85.23% { transform: translateX(-8px); } 86.05% { transform: translateX(-14.8px); } 87.11% { transform: translateX(-19.4px); } 89%, 100% { transform: translateX(-21px); } }
+@keyframes turn-pose {
+  0%, 78% { transform: translate(-2px, 3px) rotate(-3deg); }
+  82.5%, 86% { transform: none; }
+  89%, 100% { transform: translate(1px, 0) rotate(2deg); }
+}
+@keyframes turn-nod {
+  0%, 78% { transform: translate(-3px, 1px) rotate(4deg); }
+  81.5%, 85% { transform: none; }
+  89%, 100% { transform: rotate(-4deg); }
+}
+@keyframes turn-ear { 0%, 78% { transform: none; } 81.5% { transform: rotate(-9deg); } 83.5% { transform: none; } 86%, 100% { transform: rotate(14deg); } }
+@keyframes turn-file { 0%, 78% { transform: none; } 81.5% { transform: rotate(-7deg); } 83.5% { transform: none; } 86.5%, 100% { transform: rotate(8deg); } }
+@keyframes turn-shadow { 0%, 78% { transform: translateX(-4px); } 83.5% { transform: scaleX(0.6); } 89%, 100% { transform: translateX(4px); } }
 @keyframes hop {
-  0%, 80% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); }
-  84% { transform: translateY(-7px); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
-  88%, 100% { transform: none; }
+  0%, 78% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); }
+  83.5% { transform: translateY(-7px); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+  89%, 100% { transform: none; }
 }
 /* The standing dog. At 33.5 and 100 % it has the same pose as the running one, which it takes over from
    and hands over to. What is behind moves later and swings longer. */
@@ -445,11 +508,11 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
   44%, 55% { transform: none; animation-timing-function: ease-in-out; }
   60% { transform: var(--raise); animation-timing-function: ease-in-out; }
   65%, 67.5% { transform: var(--lean); animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
-  72% { transform: translate(-3px, -0.5px) rotate(-3deg); animation-timing-function: ease-in-out; }
-  76% { transform: none; animation-timing-function: ease-in-out; }
-  80% { transform: translate(-2px, 3px) rotate(-3deg); }
-  88% { transform: translate(1px, 0) rotate(2deg); animation-timing-function: ease-out; }
-  90.5% { transform: translate(0, 3.5px); animation-timing-function: ease-in-out; }
+  71% { transform: translate(-3px, -0.5px) rotate(-3deg); animation-timing-function: ease-in-out; }
+  74.5% { transform: none; animation-timing-function: ease-in-out; }
+  78% { transform: translate(-2px, 3px) rotate(-3deg); }
+  89% { transform: translate(1px, 0) rotate(2deg); animation-timing-function: ease-out; }
+  91% { transform: translate(0, 3.5px); animation-timing-function: ease-in-out; }
   94% { transform: translate(-6px, 3.5px) rotate(-3deg); animation-timing-function: cubic-bezier(0.5, 0, 0.82, 0.55); }
   100% { transform: translate(var(--lead), -3.1px) rotate(-6.5deg); }
 }
@@ -461,10 +524,10 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
   60% { transform: translate(1px, -2px) rotate(-4deg); animation-timing-function: ease-in-out; }
   64% { transform: var(--stretch) translateY(-5px); animation-timing-function: ease-in; }
   66%, 67.5% { transform: var(--stretch); animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
-  72% { transform: translate(-1px, -1.5px) rotate(-6deg); animation-timing-function: ease-in-out; }
-  76% { transform: none; animation-timing-function: ease-in-out; }
-  80% { transform: translate(-3px, 1px) rotate(4deg); }
-  88% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
+  71% { transform: translate(-1px, -1.5px) rotate(-6deg); animation-timing-function: ease-in-out; }
+  74.5% { transform: none; animation-timing-function: ease-in-out; }
+  78% { transform: translate(-3px, 1px) rotate(4deg); }
+  89% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
   94% { transform: translate(0, 1px) rotate(4deg); }
   100% { transform: rotate(3.9deg); }
 }
@@ -474,11 +537,11 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
   42.5% { transform: rotate(6deg); }
   46%, 56% { transform: none; }
   64.5% { transform: rotate(6deg); }
-  70% { transform: rotate(-12deg); }
-  75% { transform: rotate(5deg); }
-  79%, 80% { transform: none; }
-  88% { transform: rotate(14deg); }
-  92% { transform: rotate(-8deg); }
+  69.5% { transform: rotate(-12deg); }
+  74% { transform: rotate(5deg); }
+  77%, 78% { transform: none; }
+  89% { transform: rotate(14deg); }
+  92.5% { transform: rotate(-8deg); }
   100% { transform: rotate(17deg); }
 }
 @keyframes sway {
@@ -488,7 +551,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
   47%, 58% { transform: none; }
   66% { transform: rotate(-8deg); }
   72% { transform: rotate(10deg); }
-  80%, 88% { transform: none; }
+  78%, 89% { transform: none; }
   93.5% { transform: rotate(8deg); }
   100% { transform: rotate(-31deg); }
 }
@@ -501,10 +564,10 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-r
   60% { transform: rotate(6deg); }
   65%, 67.5% { transform: var(--hang); }
   71% { transform: rotate(-3deg); }
-  75% { transform: rotate(7deg); }
-  79%, 80% { transform: none; }
-  88% { transform: rotate(8deg); }
-  91.5% { transform: rotate(-5deg); }
+  74% { transform: rotate(7deg); }
+  77%, 78% { transform: none; }
+  89% { transform: rotate(8deg); }
+  92% { transform: rotate(-5deg); }
   95% { transform: rotate(4deg); }
   100% { transform: rotate(3deg); }
 }
