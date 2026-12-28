@@ -1,7 +1,7 @@
 # backfetch-website
 
-The website of Backfetch, an open-source Mac backup app in development. A main page, a legal
-notice, a privacy page and a page for missing addresses, in plain HTML and CSS.
+The website of Backfetch, an open-source Mac backup app in development. A main page, a page for
+privacy and the legal notice, and a page for missing addresses, in plain HTML and CSS.
 
 There is no build step, no JavaScript and no request to another host. Everything that gets
 published is in `public/`.
