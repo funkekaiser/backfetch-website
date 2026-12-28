@@ -33,6 +33,15 @@ Then open <http://127.0.0.1:8000>. This simple server does not apply `_headers` 
 - The dog is drawn in `index.html`, `privacy.html` and `404.html`, because its mouth has the colour of
   the page behind it. The icons have their own drawings. Change them together.
 
+## Hosting
+
+Cloudflare Workers publishes `public/` after every push to `main`, with the settings in
+`wrangler.jsonc`. To try it the way Cloudflare serves it, with `_headers` and `404.html`:
+
+```sh
+npx wrangler dev
+```
+
 ## Small files
 
 - `robots.txt` and `sitemap.xml` are for search engines. Add new pages to the sitemap.

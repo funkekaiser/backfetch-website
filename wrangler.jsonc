@@ -1,0 +1,9 @@
+// Settings for hosting on Cloudflare: publish the files in public/ as they are.
+{
+  "name": "backfetch-website",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
